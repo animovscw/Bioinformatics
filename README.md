@@ -1,18 +1,45 @@
-# Домашнее задание 4 — клиническая аннотация вариантов (student_22, GRCh38)
-Анисимов Кирилл Сергеевич гр. 23214
-## Файлы
-- `student_22.vcf` — исходный VCF
-- `results/annotated_variants.tsv` — итоговая таблица, 50 строк.
-- `results/vep_output.json` — экспорт Ensembl VEP
-- `results/clinvar_output.json` — ClinVar
-- `results/gnomad_output.json` — gnomAD v4
-- `report.md` — отчет и заключение
+# Домашнее задание 5: предсказание и выравнивание третичных структур
+Анисимов Кирилл Сергеевич, гр. 23214
 
-## Статистика VCF
-Записей: 50; chr21: 10; chr22: 40; транзиций: 41; трансверсий: 9.
+## 1. Исходные данные и программы
+**Последовательность** (100 а.о., `data/sequence.fasta`):
+```
+MALEQALQAARQGELDVLRSLHAAGLLGPSLRDPLDALPVHHAARAGKLHCLRFLVEEAALPAAARARNGATPAHDASATGHLACLQWLLSQGGCRVQDK
+```
 
-## Настройки аннотации
-- **VEP**: Ensembl REST `POST /vep/human/region`, GRCh38, параметры `canonical=1 mane=1 hgvs=1 numbers=1 protein=1 symbol=1 af=1 af_gnomadg=1 variant_class=1 appris=1 tsl=1 SIFT=b PolyPhen=b check_existing=1 clinvar=1`. Возвращаются все транскрипты.
-- **Выбор транскрипта**: protein-coding транскрипты → MANE Select; если нет — Ensembl canonical; если нет — самый тяжелый protein-coding. Для всех 50 вариантов сработало правило MANE Select. Столбец `vep_most_severe_any_transcript` — самое тяжелое последствие среди всех транскриптов (может отличаться от MANE).
-- **ClinVar**: `esearch` по rsID, затем `esummary`; каждая запись проверена по `canonical_spdi` на совпадение позиции и ALT. Поле — germline classification.
-- **gnomAD**: dataset `gnomad_r4`, запрос по `chrom-pos-ref-alt`; `combined_af` = (AC экзомов + AC геномов) / (AN экзомов + AN геномов).
+| Этап | Программа | Ссылка |
+|---|---|---|
+| Предсказатель 1 | RoseTTAFold2 (ColabFold) | https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/RoseTTAFold2.ipynb |
+| Предсказатель 2 | OpenFold | https://colab.research.google.com/github/aqlaboratory/openfold/blob/main/notebooks/OpenFold.ipynb |
+| Выравниватель | TM-align (веб-версия) | https://zhanggroup.org/TM-align/ |
+| Визуализация | PyMOL (open-source 3.2) + RCSB Mol* 3D View | https://www.rcsb.org/3d-view/ |
+
+## 2. Структура репозитория
+| Путь | Содержимое |
+|---|---|
+| `notebooks/RoseTTAFold2.ipynb`, `notebooks/OpenFold.ipynb` | выполненные ноутбуки Colab с выводом |
+| `predictions/rf2.pdb`, `predictions/openfold.pdb` | предсказанные структуры (лучшая модель каждого инструмента) |
+| `tmalign/web/` | полная выдача веб-сервера TM-align: HTML-страница результата, выравнивание, матрица поворота, файлы суперпозиции |
+| `tmalign/local/` | контрольный локальный прогон TM-align (тот же алгоритм, исходник с zhanggroup.org) |
+| `pymol/alignment_RF2_vs_OpenFold.pse` | сессия PyMOL |
+| `pymol/superposition_RF2_A__OpenFold_B.pdb` | суперпозиция: chain A = RoseTTAFold2, chain B = OpenFold |
+| `screenshots/` | снимки раскрашенного выравнивания (PyMOL и RCSB 3D View) |
+| `scripts/` | скрипты сборки суперпозиции и рендера |
+
+## 3. Выравнивание (TM-align, Chain A против Chain A)
+Параметры: структура 1 — RoseTTAFold2, структура 2 — OpenFold, Assembly 1, Chain A.
+
+| Метрика | Значение |
+|---|---|
+| Aligned length | _TBD_ |
+| RMSD, Å | _TBD_ |
+| Seq_ID | _TBD_ |
+| TM-score (норм. по RF2) | _TBD_ |
+| TM-score (норм. по OpenFold) | _TBD_ |
+
+## 4. Визуализация
+Раскраска по цепям: **chain A (RoseTTAFold2): синий (marine)**, **chain B (OpenFold): оранжевый**.
+Воспроизведение: `TMALIGN=/path/to/TMalign PY=/path/to/python scripts/run_all.sh`.
+
+## 5. Выводы
+_TBD_
