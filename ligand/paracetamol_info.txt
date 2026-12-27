@@ -1,0 +1,13 @@
+name                     : paracetamol
+SMILES (вход)            : CC(=O)Nc1ccc(O)cc1
+SMILES (канонический)    : CC(=O)Nc1ccc(O)cc1
+формула                  : C8H9NO2
+M, Da                    : 151.16
+тяжёлых атомов           : 11
+вращаемых связей (RDKit) : 1
+торсий в PDBQT (Meeko)   : 2
+доноров H-связи          : 2
+акцепторов H-связи       : 2
+cLogP (Crippen)          : 1.35
+TPSA, A^2                : 49.33
+seed ETKDGv3             : 61642

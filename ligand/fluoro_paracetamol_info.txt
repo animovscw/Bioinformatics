@@ -1,0 +1,13 @@
+name                     : fluoro_paracetamol
+SMILES (вход)            : CC(=O)NC1=CC(F)=C(O)C=C1
+SMILES (канонический)    : CC(=O)Nc1ccc(O)c(F)c1
+формула                  : C8H8FNO2
+M, Da                    : 169.16
+тяжёлых атомов           : 12
+вращаемых связей (RDKit) : 1
+торсий в PDBQT (Meeko)   : 2
+доноров H-связи          : 2
+акцепторов H-связи       : 2
+cLogP (Crippen)          : 1.49
+TPSA, A^2                : 49.33
+seed ETKDGv3             : 61642
