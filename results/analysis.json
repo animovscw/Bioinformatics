@@ -1,0 +1,163 @@
+{
+  "settings": {
+    "vina_version": "1.2.7",
+    "scoring_function": "vina",
+    "exhaustiveness": 32,
+    "num_modes": 9,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "center": [
+      15.061,
+      44.126,
+      62.268
+    ],
+    "size": [
+      24.0,
+      24.0,
+      24.0
+    ],
+    "receptor": "receptor/5f19_chainA.pdbqt",
+    "flexible_residues": null
+  },
+  "ligands": {
+    "fluoro_paracetamol": {
+      "best": {
+        "seed": "2",
+        "affinity_kcal_per_mol": -6.348,
+        "estimated_Kd_uM": 22.2,
+        "pose_file": "docking/fluoro_paracetamol_seed2.pdbqt",
+        "min_margin_to_box_face_A": 7.64
+      },
+      "reproducibility": {
+        "best_affinity_per_seed": {
+          "1": -6.311,
+          "2": -6.348,
+          "3": -6.336
+        },
+        "mean": -6.332,
+        "sd": 0.019,
+        "estimated_Kd_uM_from_mean": 22.8,
+        "heavy_atom_rmsd_between_best_poses_A": {
+          "1 vs 2": 0.1,
+          "1 vs 3": 0.095,
+          "2 vs 3": 0.129
+        }
+      },
+      "n_contact_residues": 10,
+      "contact_residues": [
+        "OAS530",
+        "TYR385",
+        "SER353",
+        "TYR348",
+        "TRP387",
+        "TYR355",
+        "VAL349",
+        "LEU352",
+        "ALA527",
+        "GLY526"
+      ],
+      "hydrogen_bonds": [
+        {
+          "residue": "OAS530",
+          "rec_atom": "OAC",
+          "lig_atom": "O4",
+          "dist": 3.01
+        },
+        {
+          "residue": "TYR385",
+          "rec_atom": "OH",
+          "lig_atom": "O4",
+          "dist": 3.09
+        },
+        {
+          "residue": "OAS530",
+          "rec_atom": "OAC",
+          "lig_atom": "F3",
+          "dist": 3.2
+        },
+        {
+          "residue": "SER353",
+          "rec_atom": "N",
+          "lig_atom": "O7",
+          "dist": 3.31
+        }
+      ],
+      "distances_to_channel_landmarks_A": {
+        "Arg120:NH1": 6.88,
+        "Arg120:NH2": 5.04,
+        "Tyr355:OH": 3.48,
+        "Tyr385:OH": 3.09,
+        "Trp387:NE1": 5.79,
+        "Ser530(OAS):OG": 3.88,
+        "OAS530:OAC (ацетил C=O)": 3.01,
+        "Val523:CG1": 4.21
+      }
+    },
+    "paracetamol": {
+      "best": {
+        "seed": "1",
+        "affinity_kcal_per_mol": -6.069,
+        "estimated_Kd_uM": 35.6,
+        "pose_file": "docking/paracetamol_seed1.pdbqt",
+        "min_margin_to_box_face_A": 7.96
+      },
+      "reproducibility": {
+        "best_affinity_per_seed": {
+          "1": -6.069,
+          "2": -5.83,
+          "3": -6.041
+        },
+        "mean": -5.98,
+        "sd": 0.131,
+        "estimated_Kd_uM_from_mean": 41.3,
+        "heavy_atom_rmsd_between_best_poses_A": {
+          "1 vs 2": 2.31,
+          "1 vs 3": 0.131,
+          "2 vs 3": 2.277
+        }
+      },
+      "n_contact_residues": 12,
+      "contact_residues": [
+        "OAS530",
+        "GLY526",
+        "SER353",
+        "TYR385",
+        "LEU352",
+        "VAL523",
+        "PHE381",
+        "ALA527",
+        "MET522",
+        "PHE518",
+        "TRP387",
+        "VAL349"
+      ],
+      "hydrogen_bonds": [
+        {
+          "residue": "OAS530",
+          "rec_atom": "OAC",
+          "lig_atom": "O4",
+          "dist": 2.87
+        },
+        {
+          "residue": "GLY526",
+          "rec_atom": "O",
+          "lig_atom": "O4",
+          "dist": 3.23
+        }
+      ],
+      "distances_to_channel_landmarks_A": {
+        "Arg120:NH1": 8.05,
+        "Arg120:NH2": 6.98,
+        "Tyr355:OH": 5.08,
+        "Tyr385:OH": 4.16,
+        "Trp387:NE1": 5.49,
+        "Ser530(OAS):OG": 4.25,
+        "OAS530:OAC (ацетил C=O)": 2.87,
+        "Val523:CG1": 3.62
+      }
+    }
+  }
+}
